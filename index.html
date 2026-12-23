@@ -10,27 +10,45 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script src="config.js"></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=20261216">
+<script src="config.js?v=20261126"></script>
+<script>
+(function(){var c=window.OPS_CONFIG||{};if(!c.GOATCOUNTER_CODE)return;var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://"+c.GOATCOUNTER_CODE+".goatcounter.com/count");document.head.appendChild(s);})();
+</script>
 </head>
 <body>
 <header class="site">
   <div class="container">
-    <a class="logo" href="./"><span class="logo-mark" aria-hidden="true"></span><span data-brand>The Ops Table</span></a>
+    <a class="logo" href="./"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="11"></circle><circle cx="50.0" cy="8.0" r="6.5" fill="currentColor"></circle><circle cx="89.94" cy="37.02" r="6.5" fill="#E59A1D"></circle><circle cx="74.69" cy="83.98" r="6.5" fill="currentColor"></circle><circle cx="25.31" cy="83.98" r="6.5" fill="currentColor"></circle><circle cx="10.06" cy="37.02" r="6.5" fill="currentColor"></circle></svg><span data-brand>The Ops Table</span></a>
     <nav class="links" aria-label="Main">
-      <a href="#what">What you get</a><a href="#chapters">Chapters</a><a href="radar.html">Ops Radar</a><a href="#faq">FAQ</a>
+      <a href="#what">What you get</a><a href="#chapters">Chapters</a><a href="radar.html">Ops Radar</a><a href="about.html">About</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn primary" data-apply href="#apply">Apply to join</a>
+    <a class="btn primary" data-apply data-goatcounter-click="apply-click" href="#apply">Apply to join</a>
   </div>
 </header>
 
 <main>
   <section class="hero">
     <div class="container">
-      <div class="eyebrow">Invite-only · Founding members now</div>
-      <h1>The global table for people who run operations.</h1>
-      <p class="lead">A private circle for senior leaders in last-mile delivery, e-commerce operations, warehousing, quick commerce and supply chain. Real ground problems, shared by people who solve them every day. No selling. No noise.</p>
-      <div class="cta"><a class="btn primary" data-apply href="#apply">Apply to join</a><a class="btn" href="radar.html">Read today's Ops Radar</a></div>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Invite-only · Founding seats open</div>
+          <h1>The global table for people who run operations.</h1>
+          <p class="lead">A private circle for senior leaders in last-mile delivery, e-commerce operations, warehousing, quick commerce and supply chain. Real ground problems, shared by people who solve them every day. No selling. No noise.</p>
+          <div class="cta"><a class="btn primary" data-apply data-goatcounter-click="apply-click" href="#apply">Apply for a founding seat</a><a class="btn" href="#table">See what's on the table</a></div>
+        </div>
+        <div class="table-art" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="118" class="t-ring"/>
+            <circle cx="200" cy="200" r="78" class="t-top"/>
+            <g class="seats"></g>
+            <text x="200" y="194" text-anchor="middle" class="t-label">ONE TABLE</text>
+            <text x="200" y="216" text-anchor="middle" class="t-label2">peers, not vendors</text>
+          </svg>
+          <p class="art-cap mono"><span class="dot"></span> Founding seats open · India chapter</p>
+        </div>
+      </div>
 
       <div class="board" aria-label="Chapter cities and local time">
         <div class="cell"><span class="city">Mumbai</span><span class="time mono" data-tz="Asia/Kolkata">--:--</span><span class="status open">India · Open</span></div>
@@ -39,6 +57,46 @@
         <div class="cell"><span class="city">London</span><span class="time mono" data-tz="Europe/London">--:--</span><span class="status">Europe · Planned</span></div>
         <div class="cell"><span class="city">New York</span><span class="time mono" data-tz="America/New_York">--:--</span><span class="status">N. America · Planned</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="table">
+    <div class="container">
+      <div class="eyebrow">On the table</div>
+      <h2>The problems our members bring.</h2>
+      <p class="sub">No keynotes, no product demos. Each month the table takes one hard operating problem and compares how different networks actually solve it.</p>
+      <div class="problems">
+        <div class="problem"><span class="num mono">01</span><h3>Riders leave right before peak.</h3><p>What actually keeps a delivery fleet through the busiest six weeks: pay design, slotting, or the hub manager?</p></div>
+        <div class="problem"><span class="num mono">02</span><h3>COD orders keep coming back.</h3><p>RTO is decided before the parcel is packed. Who owns it in your company: ops, checkout or nobody?</p></div>
+        <div class="problem"><span class="num mono">03</span><h3>One inspection can shut a dark store.</h3><p>FEFO, freezer logs and pest control as uptime metrics, not paperwork.</p></div>
+        <div class="problem"><span class="num mono">04</span><h3>The hub misses cut-off by eleven minutes. Every day.</h3><p>Takt time, induction waves and the one station nobody is watching.</p></div>
+        <div class="problem"><span class="num mono">05</span><h3>One delivery attempt in five still fails.</h3><p>Address quality, access and timing: which layer do you fix first?</p></div>
+        <div class="problem"><span class="num mono">06</span><h3>Peak is a plateau now, not a spike.</h3><p>Planning labour, space and vendors for six weeks instead of six days.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="brief">
+    <div class="container brief-grid">
+      <div>
+        <div class="eyebrow">A taste of the Sunday Ops Brief</div>
+        <h2>Five minutes. Every Sunday. Written for people who run the floor.</h2>
+        <p class="sub">Five things from five regions, one number to think about, one practical playbook and one question for the table.</p>
+        <a class="btn" href="radar.html">Read today's Ops Radar →</a>
+      </div>
+      <div class="brief-card">
+        <div class="k mono">Playbook corner · sample</div>
+        <h3>Takt time for the peak sort shift</h3>
+        <p>Divide the time you have by the units you must process. A 7-hour sort window with 42,000 shipments gives a takt of 0.6 seconds per shipment. Compare it with the real cycle time at induction, sortation, bagging and dispatch, and you find the bottleneck before the trucks are late.</p>
+        <div class="q"><span class="mono">Table question</span>What peak-to-average multiple did you plan for this season, and where did it break first: people, vehicles or sortation?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="radar-live">
+    <div class="container">
+      <div class="radar-head"><div><div class="eyebrow">Live from the Ops Radar</div><h2>What operations leaders are reading today.</h2></div><a class="btn" href="radar.html">All headlines →</a></div>
+      <ul class="news" id="home-news"><li class="empty">Loading today's headlines…</li></ul>
     </div>
   </section>
 
@@ -115,7 +173,7 @@
     <div class="container">
       <div class="apply">
         <div><h2>Take a seat at the table.</h2><p>Applications take about two minutes. Founding members help shape the chapters, the formats and the first meetups.</p></div>
-        <a class="btn primary" data-apply href="#apply">Apply to join</a>
+        <a class="btn primary" data-apply data-goatcounter-click="apply-click" href="#apply">Apply to join</a>
       </div>
     </div>
   </section>
@@ -124,7 +182,7 @@
 <footer>
   <div class="container">
     <span>© <span id="yr"></span> <span data-brand>The Ops Table</span></span>
-    <span><a data-contact href="#">Email us</a> · <a data-linkedin href="#">LinkedIn</a> · <a href="radar.html">Ops Radar</a></span>
+    <span><a data-contact href="#">Email us</a> · <a data-linkedin href="#">LinkedIn</a> · <a href="radar.html">Ops Radar</a> · <a href="about.html">About</a></span>
   </div>
 </footer>
 
@@ -140,6 +198,20 @@
     try{ el.textContent = new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:el.dataset.tz}); }catch(e){}
   }); }
   tick(); setInterval(tick, 30000);
+})();
+</script>
+<script>
+(function(){
+  var g=document.querySelector(".table-art .seats"); if(g){ var n=10,out=""; for(var i=0;i<n;i++){ var a=-Math.PI/2+i*2*Math.PI/n, x=200+158*Math.cos(a), y=200+158*Math.sin(a); out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="17" class="seat'+(i===2?' seat-open':'')+'" style="--d:'+(i*0.12)+'s"/>'; } g.innerHTML=out; }
+  var ul=document.getElementById("home-news"); if(!ul) return;
+  function esc(t){ return String(t||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  fetch("data/news.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    var items=[]; Object.keys(d.regions||{}).forEach(function(r){ (d.regions[r]||[]).forEach(function(it){ items.push(Object.assign({region:r},it)); }); });
+    items.sort(function(a,b){ return (b.published||"").localeCompare(a.published||""); });
+    var india=items.filter(function(i){return i.region==="India";}).slice(0,3), rest=items.filter(function(i){return i.region!=="India";}).slice(0,2);
+    var pick=india.concat(rest);
+    ul.innerHTML = pick.length ? pick.map(function(it){ return '<li><div><a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.title)+'</a><div class="meta">'+esc(it.source||"Source")+'</div></div><span class="region">'+esc(it.region)+'</span></li>'; }).join("") : '<li class="empty">Headlines refresh every morning.</li>';
+  }).catch(function(){ ul.innerHTML='<li class="empty">Headlines refresh every morning. <a href="radar.html">Open the Ops Radar</a>.</li>'; });
 })();
 </script>
 </body>
