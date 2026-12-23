@@ -158,3 +158,4 @@ nav.links a[aria-current="page"]{color:var(--ink);text-decoration:underline;text
 .road p{grid-column:2;margin:4px 0 0;color:var(--ink-2)}
 @media (max-width:560px){.road li{grid-template-columns:1fr}.road p{grid-column:1}}
 .fit .card p{color:var(--ink-2);margin:10px 0 0}
+.apply .nominate{margin-top:10px;font-size:15px;opacity:.85}

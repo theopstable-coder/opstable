@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=20261216">
+<link rel="stylesheet" href="assets/style.css?v=20261223">
 <script src="config.js?v=20261126"></script>
 <script>
 (function(){var c=window.OPS_CONFIG||{};if(!c.GOATCOUNTER_CODE)return;var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://"+c.GOATCOUNTER_CODE+".goatcounter.com/count");document.head.appendChild(s);})();
@@ -165,14 +165,16 @@
       <details class="faq"><summary>Who runs The Ops Table?</summary><p>Team Ops Table, a group of operators. We keep the spotlight on members, not on ourselves.</p></details>
       <details class="faq"><summary>How are members chosen?</summary><p>Every application is reviewed for seniority and an operations background. We reply within about a week.</p></details>
       <details class="faq"><summary>Will my company know what I share?</summary><p>No. The Chatham House rule applies to every conversation, online and in person.</p></details>
-      <details class="faq"><summary>Can my company sponsor?</summary><p>Sponsorships will open with our first city meetups. Write to us and we'll keep you posted.</p></details>
+      <details class="faq"><summary>What happens to my application details?</summary><p>Only the review team sees them. We never share, sell or publish them, and nobody else at the Table sees your application.</p></details>
+      <details class="faq"><summary>Can my company sponsor?</summary><p>Sponsorships will open with our first city meetups. Sponsors will be clearly labelled and will never receive members' details. Write to us and we'll keep you posted.</p></details>
+      <details class="faq"><summary>Can I nominate a peer?</summary><p>Yes, please. The best members come through other operators. <a data-nominate href="#">Email us their role and company</a> and we'll send them a personal invitation. We never mention who nominated them unless you ask us to.</p></details>
     </div>
   </section>
 
   <section class="block" id="apply">
     <div class="container">
       <div class="apply">
-        <div><h2>Take a seat at the table.</h2><p>Applications take about two minutes. Founding members help shape the chapters, the formats and the first meetups.</p></div>
+        <div><h2>Take a seat at the table.</h2><p>Applications take about two minutes, and only the review team sees them. Founding members help shape the chapters, the formats and the first meetups.</p><p class="nominate">Know an operator who should be here? <a data-nominate href="#">Nominate a peer</a>.</p></div>
         <a class="btn primary" data-apply data-goatcounter-click="apply-click" href="#apply">Apply to join</a>
       </div>
     </div>
@@ -190,6 +192,7 @@
 (function(){
   var c = window.OPS_CONFIG || {};
   document.querySelectorAll("[data-apply]").forEach(function(a){ if(c.APPLY_FORM_URL){ a.href=c.APPLY_FORM_URL; a.target="_blank"; a.rel="noopener"; } });
+  document.querySelectorAll("[data-nominate]").forEach(function(a){ if(c.CONTACT_EMAIL){ a.href="mailto:"+c.CONTACT_EMAIL+"?subject="+encodeURIComponent("Nomination for The Ops Table")+"&body="+encodeURIComponent("Role:\nCompany:\nCity:\nWhy they should be at the Table:\n"); } });
   document.querySelectorAll("[data-contact]").forEach(function(a){ if(c.CONTACT_EMAIL){ a.href="mailto:"+c.CONTACT_EMAIL; a.textContent=c.CONTACT_EMAIL; } });
   document.querySelectorAll("[data-linkedin]").forEach(function(a){ if(c.NEWSLETTER_URL){ a.href=c.NEWSLETTER_URL; a.target="_blank"; a.rel="noopener"; } });
   if(c.BRAND_NAME){ document.querySelectorAll("[data-brand]").forEach(function(s){ s.textContent=c.BRAND_NAME; }); document.title=c.BRAND_NAME; }
