@@ -4,5 +4,5 @@ window.OPS_CONFIG = {
   NEWSLETTER_URL: "https://www.linkedin.com/company/theopstablehq",
   CONTACT_EMAIL:  "theopstable@gmail.com",
   BRAND_NAME:     "The Ops Table",
-  GOATCOUNTER_CODE: ""
+  GOATCOUNTER_CODE: "theopstable"
 };
