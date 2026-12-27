@@ -160,3 +160,12 @@ nav.links a[aria-current="page"]{color:var(--ink);text-decoration:underline;text
 .fit .card p{color:var(--ink-2);margin:10px 0 0}
 .apply .nominate{margin-top:10px;font-size:15px;opacity:.85}
 .hero .open-note{margin:14px 0 0;font-size:15px;color:var(--ink-2)}
+.playbook .story h2{font-size:24px;margin:34px 0 10px}
+.playbook .story a{color:var(--accent)}
+.playbook ol.checks,.playbook ul.checks{padding-left:22px;margin:0 0 14px}
+.playbook .checks li{margin:0 0 10px;color:var(--ink-2)}
+.playbook .checks b{color:var(--ink)}
+.pb-list{display:grid;gap:16px}
+.card.pb{display:block;text-decoration:none;color:inherit}
+.card.pb h3{margin:6px 0 6px}
+.card.pb p{color:var(--ink-2);margin:0}

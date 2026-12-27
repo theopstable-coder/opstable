@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COD RTO in India: what operators can fix before dispatch | The Ops Table</title>
+<meta name="description" content="A practical playbook to cut COD RTO in India: COD vs prepaid benchmarks, the loaded cost of an RTO, five pre-dispatch checks, NDR rules and weekly metrics.">
+<meta property="og:title" content="COD RTO in India: what operators can fix before dispatch | The Ops Table">
+<meta property="og:description" content="A practical playbook to cut COD RTO in India: COD vs prepaid benchmarks, the loaded cost of an RTO, five pre-dispatch checks, NDR rules and weekly metrics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://theopstable.in/playbooks/cod-rto-india.html">
+<meta property="og:image" content="https://theopstable.in/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Ops Table: the global table for people who run operations">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theopstable.in/playbooks/cod-rto-india.html">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="The Ops Table">
+<meta name="theme-color" content="#111A22">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=20261227">
+<script src="../config.js?v=20261223"></script>
+<script>
+(function(){var c=window.OPS_CONFIG||{};if(!c.GOATCOUNTER_CODE)return;var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://"+c.GOATCOUNTER_CODE+".goatcounter.com/count");document.head.appendChild(s);})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "COD RTO in India: what operators can fix before dispatch", "description": "A practical playbook to cut COD RTO in India: COD vs prepaid benchmarks, the loaded cost of an RTO, five pre-dispatch checks, NDR rules and weekly metrics.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Team Ops Table", "url": "https://theopstable.in/"}, "publisher": {"@type": "Organization", "name": "The Ops Table", "logo": {"@type": "ImageObject", "url": "https://theopstable.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://theopstable.in/playbooks/cod-rto-india.html", "image": "https://theopstable.in/assets/og-image.png"}</script>
+</head>
+<body>
+<header class="site">
+  <div class="container">
+    <a class="logo" href="../"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="11"></circle><circle cx="50.0" cy="8.0" r="6.5" fill="currentColor"></circle><circle cx="89.94" cy="37.02" r="6.5" fill="#E59A1D"></circle><circle cx="74.69" cy="83.98" r="6.5" fill="currentColor"></circle><circle cx="25.31" cy="83.98" r="6.5" fill="currentColor"></circle><circle cx="10.06" cy="37.02" r="6.5" fill="currentColor"></circle></svg><span data-brand>The Ops Table</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../#what">What you get</a><a href="../#chapters">Chapters</a><a href="../radar.html">Ops Radar</a><a href="./">Playbooks</a><a href="../about.html" >About</a>
+    </nav>
+    <a class="btn primary" data-apply data-goatcounter-click="apply-click" href="../#apply">Apply to join</a>
+  </div>
+</header>
+
+<main class="about playbook">
+  <article class="hero">
+    <div class="container">
+      <div class="eyebrow">Playbook · Last mile · 27 December 2026</div>
+      <h1>COD RTO in India: what operators can fix before dispatch</h1>
+      <div class="story">
+        <p class="lead">Most COD returns are decided before the parcel leaves the warehouse. The address was incomplete, the buyer was never confirmed, or the order carried every risk signal and went out anyway. This playbook covers the checks that operators can run before dispatch, and the few that matter after the first failed attempt.</p>
+
+        <h2>How big the problem is</h2>
+        <p>India has no official RTO rate, and published figures measure slightly different things. On one shipping platform's FY2026 D2C network, COD orders ended as RTO at 37.51% against 5.28% for prepaid. Meesho's FY25 prospectus put undelivered orders at 22.3% for COD and 2.7% for prepaid. <a href="https://www.clickpost.ai/blog/ecommerce-rto-statistics-india" rel="noopener" target="_blank">[ClickPost]</a> Another FY25 analysis reported about 26% RTO on COD orders and under 2% on prepaid. <a href="https://shipping.amazon.in/blog/what-is-rto-how-to-reduce-return-to-origin" rel="noopener" target="_blank">[Amazon Shipping, citing Shipway]</a></p>
+        <p>The ranges differ, but the shape is the same everywhere: a COD order is several times more likely to come back than a prepaid one. That is why a network's blended RTO depends mostly on its COD share, its category and its city-tier mix.</p>
+        <p>Every return costs real money. One estimate puts the logistics-only cost of an RTO at ₹180–₹240 for forward shipping, reverse shipping and handling. <a href="https://shipping.amazon.in/blog/what-is-rto-how-to-reduce-return-to-origin" rel="noopener" target="_blank">[Amazon Shipping]</a> Once you add repacking, inspection, blocked inventory and the acquisition cost of a buyer who never converted, one loaded-cost model reaches about ₹350 per RTO on a ₹1,200 order. <a href="https://www.clickpost.ai/blog/strategies-to-reduce-return-to-origin-rates-in-ecommerce" rel="noopener" target="_blank">[ClickPost]</a></p>
+
+        <h2>Why "turn off COD" is the wrong fix</h2>
+        <p>COD is still how a large share of first-time and smaller-city buyers pay. Removing it removes the revenue with the risk. The operating question is narrower: which COD orders should not leave the building unverified, and which failed attempts are worth a second trip?</p>
+
+        <h2>Before dispatch: five checks</h2>
+        <ol class="checks">
+          <li><b>Score every COD order.</b> Flag the orders that stack risk: a first-time COD buyer, a high order value, a remote or historically weak pincode, a thin address, a past refusal. One signal is normal. Three together is where most avoidable returns sit.</li>
+          <li><b>Fix the address at checkout, not at the door.</b> Pincode–city mismatches, missing landmarks and single-line addresses are cheap to catch at order time and expensive to discover with a rider on the road.</li>
+          <li><b>Confirm the order before it ships.</b> A WhatsApp or SMS confirmation before dispatch, with a one-tap cancel, removes the orders the buyer has already forgotten or regretted. <a href="https://shipping.amazon.in/blog/what-is-rto-how-to-reduce-return-to-origin" rel="noopener" target="_blank">[Amazon Shipping]</a> Unconfirmed high-risk orders get a hold, not a dispatch.</li>
+          <li><b>Offer a reason to prepay.</b> A small, clear benefit for paying online converts some COD buyers without forcing anyone. Measure it by pincode, because the response differs sharply between metros and smaller towns.</li>
+          <li><b>Allocate carriers by pincode performance.</b> Assign each lane to the partner with the best delivered-on-first-attempt record there, not the default. Review the table monthly.</li>
+        </ol>
+
+        <h2>After the first failed attempt</h2>
+        <p>Most RTOs in India start as a non-delivery report (NDR). <a href="https://www.clickpost.ai/blog/ecommerce-rto-statistics-india" rel="noopener" target="_blank">[ClickPost]</a> Two habits decide how many of them come back:</p>
+        <ul class="checks">
+          <li><b>Act within 24 hours.</b> Contact the buyer and fix the slot, address or payment before the next attempt is planned. <a href="https://shipping.amazon.in/blog/what-is-rto-how-to-reduce-return-to-origin" rel="noopener" target="_blank">[Amazon Shipping]</a></li>
+          <li><b>Audit the reason codes.</b> The reason recorded at the door ("customer unavailable", "address incorrect") is often the weakest data in the chain, and the reattempt plan is built on it. Sample a week of NDRs against call logs and rider GPS. If the codes and the evidence disagree, fix the coding before fixing anything else.</li>
+        </ul>
+
+        <h2>What to measure every week</h2>
+        <ul class="checks">
+          <li>RTO rate split by COD and prepaid, not blended</li>
+          <li>RTO by pincode cluster and by carrier</li>
+          <li>Share of COD orders confirmed before dispatch</li>
+          <li>Share of NDRs actioned within 24 hours</li>
+          <li>Reason-code accuracy from the weekly audit sample</li>
+        </ul>
+        <p>Run the arithmetic on your own network: annual RTO cost is roughly annual orders × RTO rate × loaded cost per RTO. <a href="https://www.clickpost.ai/blog/strategies-to-reduce-return-to-origin-rates-in-ecommerce" rel="noopener" target="_blank">[ClickPost]</a> Every point of RTO removed shows up directly in margin.</p>
+
+        <h2>The question for the table</h2>
+        <p>Which single pre-dispatch check moved your COD RTO the most, and how long did it take to show?</p>
+        <p class="muted small">Sources are public reports and company filings, linked above. Figures are paraphrased; check each source for its method. — Team Ops Table</p>
+      </div>
+    </div>
+  </article>
+
+  <section class="block" id="apply">
+    <div class="container">
+      <div class="apply">
+        <div><h2>Bring this problem to the table.</h2><p>The Ops Table is an invite-only, practitioners-only circle for people who run last-mile, quick commerce, e-commerce and warehousing operations. Founding seats are free and every application is reviewed. Anyone can <a data-linkedin data-goatcounter-click="follow-click" href="#">follow us on LinkedIn</a> for the weekly Brief.</p></div>
+        <a class="btn primary" data-apply data-goatcounter-click="apply-click" href="../#apply">Apply for a founding seat</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="yr"></span> <span data-brand>The Ops Table</span></span>
+    <span><a data-contact href="#">Email us</a> · <a data-linkedin href="#">LinkedIn</a> · <a href="../radar.html">Ops Radar</a> · <a href="../about.html">About</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var c = window.OPS_CONFIG || {};
+  document.querySelectorAll("[data-apply]").forEach(function(a){ if(c.APPLY_FORM_URL){ a.href=c.APPLY_FORM_URL; a.target="_blank"; a.rel="noopener"; } });
+  document.querySelectorAll("[data-contact]").forEach(function(a){ if(c.CONTACT_EMAIL){ a.href="mailto:"+c.CONTACT_EMAIL; a.textContent=c.CONTACT_EMAIL; } });
+  document.querySelectorAll("[data-linkedin]").forEach(function(a){ if(c.NEWSLETTER_URL){ a.href=c.NEWSLETTER_URL; a.target="_blank"; a.rel="noopener"; } });
+  if(c.BRAND_NAME){ document.querySelectorAll("[data-brand]").forEach(function(s){ s.textContent=c.BRAND_NAME; }); }
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  function tick(){ document.querySelectorAll("[data-tz]").forEach(function(el){
+    try{ el.textContent = new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:el.dataset.tz}); }catch(e){}
+  }); }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+<script>
+(function(){
+  var g=document.querySelector(".table-art .seats"); if(g){ var n=10,out=""; for(var i=0;i<n;i++){ var a=-Math.PI/2+i*2*Math.PI/n, x=200+158*Math.cos(a), y=200+158*Math.sin(a); out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="17" class="seat'+(i===2?' seat-open':'')+'" style="--d:'+(i*0.12)+'s"/>'; } g.innerHTML=out; }
+  var ul=document.getElementById("home-news"); if(!ul) return;
+  function esc(t){ return String(t||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  fetch("data/news.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    var items=[]; Object.keys(d.regions||{}).forEach(function(r){ (d.regions[r]||[]).forEach(function(it){ items.push(Object.assign({region:r},it)); }); });
+    items.sort(function(a,b){ return (b.published||"").localeCompare(a.published||""); });
+    var india=items.filter(function(i){return i.region==="India";}).slice(0,3), rest=items.filter(function(i){return i.region!=="India";}).slice(0,2);
+    var pick=india.concat(rest);
+    ul.innerHTML = pick.length ? pick.map(function(it){ return '<li><div><a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.title)+'</a><div class="meta">'+esc(it.source||"Source")+'</div></div><span class="region">'+esc(it.region)+'</span></li>'; }).join("") : '<li class="empty">Headlines refresh every morning.</li>';
+  }).catch(function(){ ul.innerHTML='<li class="empty">Headlines refresh every morning. <a href="../radar.html">Open the Ops Radar</a>.</li>'; });
+})();
+</script>
+</body>
+</html>
